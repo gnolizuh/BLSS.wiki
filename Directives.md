@@ -36,6 +36,7 @@ Table of Contents
     * [exec_record_done](#exec_record_done)
 * [Live](#live)
     * [live](#live)
+    * [gop_cache](#gop_cache)
     * [meta](#meta)
     * [interleave](#interleave)
     * [wait_key](#wait_key)
@@ -484,6 +485,14 @@ Context: rtmp, server, application
 Toggles live mode i.e. one-to-many broadcasting.
 
     live on;
+
+#### gop_cache
+Syntax: `gop_cache on|off`  
+Context: rtmp, server, application  
+
+Whether or not cache the last GOP of video sequences. Defaults to off.
+
+    gop_cache on;
 
 #### meta
 Syntax: `meta on|copy|off`  

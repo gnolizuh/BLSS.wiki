@@ -36,6 +36,7 @@ Table of Contents
     * [exec_record_done](#exec_record_done)
 * [Live](#live)
     * [live](#live)
+    * [http_flv](#http_flv)
     * [gop_cache](#gop_cache)
     * [meta](#meta)
     * [interleave](#interleave)
@@ -486,11 +487,19 @@ Toggles live mode i.e. one-to-many broadcasting.
 
     live on;
 
+#### http_flv
+Syntax: `http_flv on|off`  
+Context: rtmp, server, application  
+
+Toggles HTTP FLV on the application.
+
+    http_flv on;
+
 #### gop_cache
 Syntax: `gop_cache on|off`  
 Context: rtmp, server, application  
 
-Whether or not cache the last GOP of video sequences. Defaults to off.
+To save all the video and audio frames between last 2 video keyframe. Defaults to off.
 
     gop_cache on;
 

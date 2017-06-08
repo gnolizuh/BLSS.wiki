@@ -116,9 +116,9 @@ Table of Contents
     * [rtmp_stat](#rtmp_stat)
     * [rtmp_stat_stylesheet](#rtmp_stat_stylesheet)
 * [Multi-worker live streaming](#multi-worker-live-streaming)
-    * [rtmp_auto_push](#rtmp_auto_push)
-    * [rtmp_auto_push_reconnect](#rtmp_auto_push_reconnect)
-    * [rtmp_socket_dir](#rtmp_socket_dir)
+    * [relay_stream](#relay_stream)
+    * [relay_reconnect_time](#relay_reconnect_time)
+    * [auto_relay_socket_dir](#auto_relay_socket_dir)
 * [Control](#control)
     * [rtmp_control](#rtmp_control)
 
@@ -1583,15 +1583,18 @@ in browser. See rtmp_stat description and example for more information.
 
 ## Multi-worker live streaming
 
-Multi-worker live streaming is implemented through pushing stream
+Multi-worker live streaming is implemented through pushing/pulling stream
 to remaining nginx workers.
 
-#### rtmp_auto_push
-Syntax: `rtmp_auto_push on|off`  
+#### relay_stream
+Syntax: `relay_stream off|all|hash`  
 Context: root  
 
-Toggles auto-push (multi-worker live streaming) mode.
+Toggles relay_stream (multi-worker live streaming) mode.
 Default is off.
+* off - no pushing/pulling stream at all
+* all - pushing streams to all of nginx workers
+* hash - pushing/pulling stream to/from specially nginx workers which is calculated by hash(streamname) % nslot.
 
 #### rtmp_auto_push_reconnect
 Syntax: `rtmp_auto_push_reconnect timeout`  

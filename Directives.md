@@ -1596,29 +1596,31 @@ Default is off.
 * all - pushing streams to all of nginx workers
 * hash - pushing/pulling stream to/from specially nginx workers which is calculated by hash(streamname) % nslot.
 
-#### rtmp_auto_push_reconnect
-Syntax: `rtmp_auto_push_reconnect timeout`  
+#### relay_reconnect_time
+Syntax: `relay_reconnect_time timeout`  
 Context: root  
 
-Sets auto-push reconnect timeout when worker is killed.
+Sets auto-relay reconnect timeout when worker is killed.
 Default is 100 milliseconds.
 
-#### rtmp_socket_dir
-Syntax: `rtmp_socket_dir dir`  
+#### auto_relay_socket_dir
+Syntax: `auto_relay_socket_dir dir`  
 Context: root  
 
-Sets directory for UNIX domains sockets used for stream pushing.
+Sets directory for UNIX domains sockets used for stream relaying.
 Default is `/tmp`.
 
-    rtmp_auto_push on;
-    rtmp_auto_push_reconnect 1s;
-    rtmp_socket_dir /var/sock;
+    relay_stream hash;
+    relay_reconnect_time 1s;
+    auto_relay_socket_dir /var/sock;
 
     rtmp {
-        server {
-            listen 1935;
-            application myapp {
-                live on;
+        service cctv {
+            server {
+                listen 1935;
+                application myapp {
+                    live on;
+                }
             }
         }
     }

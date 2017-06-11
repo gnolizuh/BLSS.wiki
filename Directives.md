@@ -496,6 +496,28 @@ Examples
     # convert recorded file to mp4 format
     exec_record_done ffmpeg -y -i $path -acodec libmp3lame -ar 44100 -ac 1 -vcodec libx264 $dirname/$basename.mp4;
 
+## Service
+
+#### hostname
+Syntax: `hostname [direct-bi|sub|pub] [proto-all|rtmp|http_flv] host1 host2 ...`  
+Context: rtmp, server, service  
+
+A set of services may correspond to multiple groups of domains, only the publishing streams under the same service can be subscribed. it supported wildcards simply likes "*.example.com", ".example.com", and "www.example.*".
+* `direct-bi` - both sub and pub.
+* `sub` - match the hostname of play request.
+* `pub` - match the hostname of publish request.
+* `proto-all` - both rtmp and http_flv can be matched.
+* `rtmp` - match hostname of RTMP request.
+* `http_flv` - match hostname of HTTP-FLV request.
+
+Examples
+
+    # only match hostname of RTMP play request with no wildcards.
+    hostname sub rtmp sub.rtmp.com;
+
+    # wildcards
+    hostname sub rtmp *.sub.rtmp.com;
+
 ## Live
 
 #### live

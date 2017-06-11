@@ -4,6 +4,7 @@ Table of Contents
 * [Core](#core)
     * [rtmp](#rtmp)
     * [server](#server)
+    * [service](#service)
     * [listen](#listen)
     * [application](#application)
     * [timeout](#timeout)
@@ -140,6 +141,19 @@ Declares RTMP server instance
       }
     }
 
+#### service
+syntax: `service { ... }`  
+context: server  
+Declares RTMP service instance
+
+    rtmp {
+      server {
+        service myservice {
+        }
+      }
+    }
+
+
 #### listen
 syntax: `listen (addr[:port]|port|unix:path) [bind]  [ipv6only=on|off] [so_keepalive=on|off|keepidle:keepintvl:keepcnt|proxy_protocol] [reuseport]`  
 context: server  
@@ -152,14 +166,17 @@ Adds listening socket to NGINX for accepting RTMP connections
 
 #### application
 syntax: `application name { ... }`  
-context: server  
+context: service  
 
 Creates RTMP application. Unlike http location application name cannot
 be a pattern.
 
     server {
         listen 1935;
-        application myapp {
+        service myservice {
+            hostname direct-bi proto-all *.subpub.com;
+            application myapp {
+            }
         }
     }
 

@@ -2,14 +2,17 @@ Control module is HTTP module which makes it possible to control rtmp module fro
 
     http {
     ...
+        service {
+        ...
         server {
-            listen       8080;
-            server_name  localhost;
-            ....
-            location /control {
-                rtmp_control all;
+                listen       8080;
+                server_name  localhost;
+                ....
+                location /control {
+                    rtmp_control all;
+                }
             }
-         }
+        }
     }
 
 There are several sub-modules within control module each controlling a different feature.
@@ -17,7 +20,7 @@ There are several sub-modules within control module each controlling a different
 This sub-module starts and stops recordings created with _manual_ flag.
 Syntax:
 
-    http://server.com/control/record/start|stop?srv=SRV&app=APP&name=NAME&rec=REC
+    http://server.com/control/record/start|stop?srv=SRV&svi=SVI&app=APP&name=NAME&rec=REC
 
 * srv=SRV - optional server{} block number within rtmp{} block, default to first server{} block
 * app=APP - required application name
@@ -27,17 +30,18 @@ Syntax:
 Example
 
     rtmp {
-        server {
-            listen 1935;
-            application myapp {
-                live on;
-                recorder rec1 {
-                   record all manual;
-                   record_suffix all.flv;
-                   record_path /tmp/rec;
-                   record_unique on;
-               }
-           }
+        service {
+            server {
+                listen 1935;
+                application myapp {
+                    live on;
+                    recorder rec1 {
+                    record all manual;
+                    record_suffix all.flv;
+                    record_path /tmp/rec;
+                    record_unique on;
+                }
+            }
         }
     }
 
@@ -47,8 +51,8 @@ Publish the stream with the following command
 
 Use the following commands to start and stop recording
 
-    curl "http://localhost:8080/control/record/start?app=myapp&name=mystream&rec=rec1"
-    curl "http://localhost:8080/control/record/stop?app=myapp&name=mystream&rec=rec1"
+    curl "http://localhost:8080/control/record/start?svi=mysvi&app=myapp&name=mystream&rec=rec1"
+    curl "http://localhost:8080/control/record/stop?svi=mysvi&app=myapp&name=mystream&rec=rec1"
 
 if the record start/stop request returns nothing sometimes, you should check if you use multi workers. one worker works great. 
 
@@ -57,9 +61,9 @@ This sub-module provides a simple way to drop client connection.
 Syntax:
 
     http://server.com/control/drop/publisher|subscriber|client?
-    srv=SRV&app=APP&name=NAME&addr=ADDR&clientid=CLIENTID
+    srv=SRV&svi=SVI&app=APP&name=NAME&addr=ADDR&clientid=CLIENTID
 
-* srv, app, name - the same as above
+* srv, svi, app, name - the same as above
 * addr - optional client address (the same as returned by rtmp_stat)
 * clientid - optional nginx client id (displayed in log and stat) 
 
@@ -67,17 +71,17 @@ The first method ```drop/publisher``` drops publisher connection. The second ```
 
 Examples
 
-    curl http://localhost:8080/control/drop/publisher?app=myapp&name=mystream
-    curl http://localhost:8080/control/drop/client?app=myapp&name=mystream
-    curl http://localhost:8080/control/drop/client?app=myapp&name=mystream&addr=192.168.0.1
-    curl http://localhost:8080/control/drop/client?app=myapp&name=mystream&clientid=1
+    curl http://localhost:8080/control/drop/publisher?svi=mysvi&app=myapp&name=mystream
+    curl http://localhost:8080/control/drop/client?svi=mysvi&app=myapp&name=mystream
+    curl http://localhost:8080/control/drop/client?svi=mysvi&app=myapp&name=mystream&addr=192.168.0.1
+    curl http://localhost:8080/control/drop/client?svi=mysvi&app=myapp&name=mystream&clientid=1
 
 # Redirect
 Redirect play/publish client to a new stream.
 Syntax:
 
     http://server.com/control/redirect/publisher|subscriber|client?
-    srv=SRV&app=APP&name=NAME&addr=ADDR&clientid=CLIENTID&newname=NEWNAME
+    srv=SRV&svi=SVI&app=APP&name=NAME&addr=ADDR&clientid=CLIENTID&newname=NEWNAME
 
-* srv, app, name, addr, clients - the same as above
+* srv, svi, app, name, addr, clients - the same as above
 * newname - new stream name to redirect to

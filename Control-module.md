@@ -85,3 +85,13 @@ Syntax:
 
 * srv, svi, app, name, addr, clients - the same as above
 * newname - new stream name to redirect to
+
+# Relay
+Trigger push/pull relay stream from URL to a new destination.
+Syntax:
+
+    http://server.com/control/relay/push|pull?
+    src=SRC&dst=DST
+
+* src=SRC - relay source URL
+* dst=DST - destination of relay
